@@ -148,7 +148,6 @@
                 "state": {
                   "type": "outgoing-link",
                   "state": {
-                    "file": "00 - 설정 가이드.md",
                     "linksCollapsed": false,
                     "unlinkedCollapsed": true
                   },
@@ -164,7 +163,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 388.5
+    "width": 356.5
   },
   "right": {
     "id": "f12475facf41dac0",
@@ -205,7 +204,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "00 - 설정 가이드.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -288,10 +286,17 @@
       "calendar-period-week-notes:Open Calendar Period Week Notes": false
     }
   },
-  "active": "80105d387e309481",
+  "active": "a0bb18c2b7401e17",
   "lastOpenFiles": [
-    "Untitled.md",
     "00 - 설정 가이드.md",
-    "캔버스 써보기.canvas"
+    "Untitled.md",
+    "캔버스 써보기.canvas",
+    "Daily_notes/2026/08/2026-08-28.md",
+    "Daily_notes/2026/08",
+    "Daily_notes/2026",
+    "00 - 설정 가이드.md.tmp.152199.0dd2d8b588ee",
+    "Yearly/Untitled",
+    "00 - 설정 가이드.md.tmp.152199.af537c6aedc8",
+    "Daily_notes"
   ]
 }

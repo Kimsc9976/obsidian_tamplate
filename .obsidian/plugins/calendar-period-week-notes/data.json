@@ -25,7 +25,7 @@
   "tabDisplayMode": "iconOnly",
   "mobileTabDisplayMode": "iconOnly",
   "collapsedNoteGroups": {
-    "today": false
+    "today": true
   },
   "tabOrder": [
     "dashboard",
@@ -131,8 +131,8 @@
   "taskStatusColorOpen": "rgba(74, 144, 226, 0.5)",
   "taskStatusColorCompleted": "rgba(126, 211, 33, 0.5)",
   "taskStatusColorCancelled": "rgba(158, 158, 158, 0.5)",
-  "dailyNotesFolder": "Daily Notes",
-  "dailyNoteDateFormat": "YYYY-MM-DD",
+  "dailyNotesFolder": "Daily_notes",
+  "dailyNoteDateFormat": "YYYY/MM/YYYY-MM-DD",
   "dailyNoteTemplatePath": "",
   "dailyNoteOpenAction": "new-tab",
   "showWeekNumbers": true,
@@ -271,7 +271,9 @@
     "taskStatistics": true
   },
   "collapsedHeatmaps": {
-    "combinedTaskHeatmap": false
+    "combinedTaskHeatmap": false,
+    "upcomingoverdue": true,
+    "taskcompletionheatmap": true
   },
   "smallWidgetStates": {
     "today": "mini",
