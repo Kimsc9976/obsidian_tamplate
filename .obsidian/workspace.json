@@ -148,6 +148,7 @@
                 "state": {
                   "type": "outgoing-link",
                   "state": {
+                    "file": "00 - 설정 가이드.md",
                     "linksCollapsed": false,
                     "unlinkedCollapsed": true
                   },
@@ -286,12 +287,12 @@
       "calendar-period-week-notes:Open Calendar Period Week Notes": false
     }
   },
-  "active": "a0bb18c2b7401e17",
+  "active": "80105d387e309481",
   "lastOpenFiles": [
+    "Daily_notes/2026/08/2026-08-28.md",
     "00 - 설정 가이드.md",
     "Untitled.md",
     "캔버스 써보기.canvas",
-    "Daily_notes/2026/08/2026-08-28.md",
     "Daily_notes/2026/08",
     "Daily_notes/2026",
     "00 - 설정 가이드.md.tmp.152199.0dd2d8b588ee",

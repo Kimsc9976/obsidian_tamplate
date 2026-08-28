@@ -1,0 +1,862 @@
+/* ==========================================================================
+   Uranus for Obsidian
+   Typora 테마 cosmos2/typora-uranus-theme 의 색상과 블록 스타일을 옮긴 스니펫.
+
+   팔레트: 천왕성의 창백한 청록빛 + 같은 명도의 초록.
+   모티프: 천왕성은 자전축이 약 98도 기울어 고리가 세로로 보인다.
+           인용문은 그 세로 고리를, 제목은 옆에서 본 고리를 가로 그라데이션으로 표현.
+
+   수정 팁: 색을 바꾸려면 아래 "팔레트" 블록의 --uranus-*, --aqua-* 값만 고치면
+           나머지가 전부 따라 바뀝니다.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. 팔레트 (여기만 고치면 전체 색이 바뀜)
+   ========================================================================== */
+
+body {
+  /* ---- 천왕성 블루 ---- */
+  --uranus-050: #f2f9fb;
+  --uranus-100: #e4f2f7;
+  --uranus-200: #cbe6ef;
+  --uranus-300: #a6d5e4;
+  --uranus-400: #78bad2;
+  --uranus-500: #4e9cb9;
+  --uranus-600: #35809d;
+  --uranus-700: #256580;
+  --uranus-800: #1b4f66;
+
+  /* ---- 짝이 되는 초록 ---- */
+  --aqua-050: #f1faf5;
+  --aqua-100: #e2f4ec;
+  --aqua-200: #c6e9da;
+  --aqua-300: #9fd9c2;
+  --aqua-400: #6fc2a4;
+  --aqua-500: #47a486;
+  --aqua-600: #2f886c;
+  --aqua-700: #216c55;
+
+  /* ---- 서체 ----
+     원본 테마는 Fira Code / D2Coding ligature / Pretendard 를 씁니다.
+     지금 이 PC엔 없어서 설치되어 있는 나눔고딕코딩·Noto Sans CJK KR 로
+     떨어지도록 해뒀습니다. 나중에 원본 폰트를 설치하면 자동으로 그걸 씁니다. */
+  --uranus-font-mono: "Fira Code", "FiraCode Nerd Font", "D2Coding ligature",
+    "D2Coding", "NanumGothicCoding", "나눔고딕코딩", "Noto Sans Mono CJK KR",
+    "DejaVu Sans Mono", monospace;
+  --uranus-font-ui: Pretendard, "Apple SD Gothic Neo", "Noto Sans CJK KR",
+    "NanumBarunGothic", -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ==========================================================================
+   2. 라이트 모드 — 원본 테마의 색
+   ========================================================================== */
+
+body.theme-light {
+  /* 표면 */
+  --background-primary: #f8fcfd;
+  --background-primary-alt: #f4fafc;
+  --background-secondary: #edf5f8;
+  --background-secondary-alt: #e7f1f5;
+  --background-modifier-border: #d5e6ec;
+  --background-modifier-border-hover: #bcd9e3;
+  --background-modifier-border-focus: var(--uranus-400);
+  --background-modifier-hover: rgba(78, 156, 185, 0.1);
+  --background-modifier-active-hover: rgba(78, 156, 185, 0.16);
+
+  /* 글자 */
+  --text-normal: #20343b;
+  --text-muted: #5e777f;
+  --text-faint: #8aa7b0;
+  --text-accent: #256580;
+  --text-accent-hover: #216c55;
+  --text-selection: #cfe6ef;
+  --text-highlight-bg: var(--aqua-100);
+  --text-on-accent: #ffffff;
+
+  /* 상호작용 */
+  --interactive-accent: var(--uranus-600);
+  --interactive-accent-hover: var(--uranus-700);
+  --interactive-normal: #f4fafc;
+  --interactive-hover: #e7f1f5;
+
+  /* 제목 */
+  --h1-color: #1a3d4c;
+  --h2-color: #1a3d4c;
+  --h3-color: var(--aqua-700);
+  --h4-color: #1a3d4c;
+  --h5-color: #1a3d4c;
+  --h6-color: #5e777f;
+
+  /* 코드 */
+  --code-background: #e9f4f8;
+  --code-normal: var(--uranus-800);
+  --uranus-code-block-bg: #f1f8fa;
+  --uranus-code-block-border: #d8e9ef;
+  --uranus-code-block-text: #1d3b45;
+
+  /* 코드 하이라이트 */
+  --uranus-cm-comment: #7f9aa3;
+  --uranus-cm-keyword: #6b5bb5;
+  --uranus-cm-def: #256580;
+  --uranus-cm-string: #2f886c;
+  --uranus-cm-number: #a9662d;
+  --uranus-cm-builtin: #1d8296;
+  --uranus-cm-tag: #35809d;
+  --uranus-cm-operator: #3c5a64;
+  --uranus-cm-error: #b8453a;
+
+  /* 블록 */
+  --uranus-quote-bg: #f1f9fb;
+  --uranus-quote-text: #3b5c66;
+  --table-header-background: #eaf4f8;
+  --table-row-alt-background: #f4fafc;
+  --table-row-background-hover: rgba(78, 156, 185, 0.06);
+  --blockquote-border-color: var(--uranus-400);
+
+  /* 굵게 / 기울임 */
+  --bold-color: var(--uranus-800);
+  --italic-color: var(--aqua-700);
+}
+
+/* ==========================================================================
+   3. 다크 모드 — 원본은 라이트 전용 테마라, 같은 색상 계열로 새로 맞춘 것
+   ========================================================================== */
+
+body.theme-dark {
+  /* 표면 */
+  --background-primary: #101c22;
+  --background-primary-alt: #16252c;
+  --background-secondary: #0c161b;
+  --background-secondary-alt: #091216;
+  --background-modifier-border: #24363f;
+  --background-modifier-border-hover: #324a55;
+  --background-modifier-border-focus: var(--uranus-500);
+  --background-modifier-hover: rgba(120, 186, 210, 0.09);
+  --background-modifier-active-hover: rgba(120, 186, 210, 0.16);
+
+  /* 글자 */
+  --text-normal: #cfe0e6;
+  --text-muted: #8aa3ac;
+  --text-faint: #62808b;
+  --text-accent: var(--uranus-300);
+  --text-accent-hover: var(--aqua-300);
+  --text-selection: rgba(78, 156, 185, 0.3);
+  --text-highlight-bg: rgba(111, 194, 164, 0.28);
+  --text-on-accent: #0c161b;
+
+  /* 상호작용 */
+  --interactive-accent: var(--uranus-500);
+  --interactive-accent-hover: var(--uranus-400);
+  --interactive-normal: #16252c;
+  --interactive-hover: #1d303a;
+
+  /* 제목 */
+  --h1-color: var(--uranus-300);
+  --h2-color: var(--uranus-300);
+  --h3-color: var(--aqua-300);
+  --h4-color: #b8d6e1;
+  --h5-color: #b8d6e1;
+  --h6-color: #8aa3ac;
+
+  /* 코드 */
+  --code-background: #1a2c34;
+  --code-normal: var(--uranus-200);
+  --uranus-code-block-bg: #16242b;
+  --uranus-code-block-border: #24363f;
+  --uranus-code-block-text: #c5d8df;
+
+  /* 코드 하이라이트 */
+  --uranus-cm-comment: #6b8790;
+  --uranus-cm-keyword: #ab9ce8;
+  --uranus-cm-def: var(--uranus-300);
+  --uranus-cm-string: var(--aqua-300);
+  --uranus-cm-number: #d9a26b;
+  --uranus-cm-builtin: #6cc2d4;
+  --uranus-cm-tag: var(--uranus-400);
+  --uranus-cm-operator: #a3bcc4;
+  --uranus-cm-error: #e08880;
+
+  /* 블록 */
+  --uranus-quote-bg: rgba(78, 156, 185, 0.07);
+  --uranus-quote-text: #b3cbd3;
+  --table-header-background: #16252c;
+  --table-row-alt-background: rgba(78, 156, 185, 0.04);
+  --table-row-background-hover: rgba(120, 186, 210, 0.07);
+  --blockquote-border-color: var(--uranus-500);
+
+  /* 굵게 / 기울임 */
+  --bold-color: var(--uranus-200);
+  --italic-color: var(--aqua-300);
+}
+
+/* ==========================================================================
+   4. 본문 기본 — 서체와 줄바꿈
+   ========================================================================== */
+
+body {
+  --font-text: var(--uranus-font-mono);
+  --font-monospace: var(--uranus-font-mono);
+  --font-interface: var(--uranus-font-ui);
+  --file-line-width: 820px;
+  --line-height-normal: 1.9;
+  --p-spacing: 1.25rem;
+  --bold-weight: 700;
+  --code-size: 0.9em;
+}
+
+/* 한국어는 단어 중간에서 줄바꿈하지 않는다 */
+.markdown-preview-view,
+.markdown-rendered,
+.markdown-source-view.mod-cm6 .cm-content {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   5. 제목 — 옆에서 본 고리
+   ========================================================================== */
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-rendered h3,
+.markdown-source-view.mod-cm6 .HyperMD-header {
+  position: relative;
+  font-family: var(--uranus-font-mono);
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+/* h1·h2 아래 가로 그라데이션 = 고리를 옆에서 본 모습 */
+.markdown-rendered h1::after,
+.markdown-source-view.mod-cm6 .HyperMD-header-1::after {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 0.55rem;
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--uranus-400) 0%,
+    var(--aqua-400) 42%,
+    var(--aqua-200) 68%,
+    transparent 100%
+  );
+}
+
+.markdown-rendered h2::after,
+.markdown-source-view.mod-cm6 .HyperMD-header-2::after {
+  content: "";
+  display: block;
+  height: 1.5px;
+  margin-top: 0.42rem;
+  border-radius: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--uranus-300) 0%,
+    var(--aqua-200) 46%,
+    transparent 88%
+  );
+}
+
+/* h3 앞의 작은 점 */
+.markdown-rendered h3::before,
+.markdown-source-view.mod-cm6 .HyperMD-header-3::before {
+  content: "";
+  position: absolute;
+  left: -0.72rem;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--aqua-400);
+}
+
+.markdown-rendered h6,
+.markdown-source-view.mod-cm6 .HyperMD-header-6 {
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   6. 본문 요소
+   ========================================================================== */
+
+.markdown-rendered li::marker {
+  color: var(--uranus-500);
+}
+
+.markdown-rendered ol li::marker {
+  color: var(--aqua-600);
+}
+
+/* 링크는 밑줄 대신 옅은 밑선 */
+.markdown-rendered a,
+.markdown-rendered .internal-link,
+.markdown-rendered .external-link {
+  color: var(--text-accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--uranus-300);
+  padding-bottom: 1px;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+
+.markdown-rendered a:hover,
+.markdown-rendered .internal-link:hover,
+.markdown-rendered .external-link:hover {
+  color: var(--text-accent-hover);
+  border-bottom-color: var(--aqua-400);
+  text-decoration: none;
+}
+
+.markdown-rendered strong,
+.cm-strong {
+  color: var(--bold-color);
+  font-weight: 700;
+}
+
+.markdown-rendered em,
+.cm-em {
+  color: var(--italic-color);
+  font-style: italic;
+}
+
+.markdown-rendered del,
+.cm-strikethrough {
+  color: var(--text-muted);
+  text-decoration-color: var(--uranus-300);
+}
+
+.markdown-rendered mark,
+.cm-highlight {
+  background-color: var(--text-highlight-bg);
+  color: var(--aqua-700);
+  border-radius: 3px;
+  padding: 0.08em 0.24em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+body.theme-dark .markdown-rendered mark,
+body.theme-dark .cm-highlight {
+  color: var(--aqua-100);
+}
+
+.markdown-rendered kbd {
+  font-family: var(--uranus-font-mono);
+  font-size: 0.84em;
+  padding: 0.12em 0.45em;
+  border: 1px solid var(--background-modifier-border-hover);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background-color: var(--background-primary-alt);
+  color: var(--bold-color);
+  box-shadow: none;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* 구분선도 고리와 같은 그라데이션 */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .cm-hr::before {
+  border: 0;
+  height: 1px;
+  margin: 2.6rem 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--uranus-300) 22%,
+    var(--aqua-300) 72%,
+    transparent 100%
+  );
+}
+
+/* 태그 알약 */
+.markdown-rendered a.tag,
+.cm-hashtag {
+  color: var(--uranus-700);
+  background-color: var(--uranus-100);
+  border: 1px solid var(--uranus-200);
+  border-radius: 4px;
+  padding: 0.05em 0.4em;
+  text-decoration: none;
+}
+
+body.theme-dark .markdown-rendered a.tag,
+body.theme-dark .cm-hashtag {
+  color: var(--uranus-200);
+  background-color: rgba(78, 156, 185, 0.16);
+  border-color: rgba(78, 156, 185, 0.3);
+}
+
+/* ==========================================================================
+   7. 인용문 — 세로로 선 고리
+   ========================================================================== */
+
+.markdown-rendered blockquote {
+  margin: 1.5rem 0;
+  padding: 0.15rem 1.35rem;
+  border: 0 solid transparent;
+  border-left-width: 3px;
+  /* 위에서 아래로 청록 → 초록: 세로로 보이는 고리 */
+  border-image: linear-gradient(
+      180deg,
+      var(--uranus-400) 0%,
+      var(--aqua-400) 100%
+    )
+    1;
+  background-color: var(--uranus-quote-bg);
+  color: var(--uranus-quote-text);
+  border-radius: 0 6px 6px 0;
+  font-style: normal;
+}
+
+.markdown-rendered blockquote > :first-child {
+  margin-top: 1rem;
+}
+
+.markdown-rendered blockquote > :last-child {
+  margin-bottom: 1rem;
+}
+
+.markdown-rendered blockquote blockquote {
+  margin: 0.9rem 0;
+  background-color: transparent;
+}
+
+/* 라이브 프리뷰는 줄마다 별개 요소라 그라데이션 대신 단색 */
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+  background-color: var(--uranus-quote-bg);
+  border-left: 3px solid var(--uranus-400);
+  padding-left: 1.35rem !important;
+  color: var(--uranus-quote-text);
+}
+
+/* ==========================================================================
+   8. 콜아웃 — Typora 의 [!NOTE] 알림 블록에 대응
+   ========================================================================== */
+
+.markdown-rendered .callout,
+.markdown-source-view.mod-cm6 .callout {
+  --callout-padding: 0.15rem 1.35rem;
+  --callout-radius: 0 6px 6px 0;
+  --callout-blend-mode: normal;
+  margin: 1.5rem 0;
+  border: 0 solid transparent;
+  border-left: 3px solid rgb(var(--callout-color));
+  border-radius: 0 6px 6px 0;
+  background-color: rgba(var(--callout-color), 0.1);
+  mix-blend-mode: normal;
+}
+
+.markdown-rendered .callout-title,
+.markdown-source-view.mod-cm6 .callout-title {
+  padding: 0.9rem 0 0.4rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background-color: transparent;
+}
+
+.markdown-rendered .callout-content,
+.markdown-source-view.mod-cm6 .callout-content {
+  padding-bottom: 1rem;
+}
+
+/* 원본 테마의 알림 5종 색 */
+body.theme-light {
+  --callout-note: 120, 186, 210; /* uranus-400 */
+  --callout-info: 120, 186, 210;
+  --callout-summary: 120, 186, 210;
+  --callout-tip: 111, 194, 164; /* aqua-400 */
+  --callout-success: 111, 194, 164;
+  --callout-todo: 111, 194, 164;
+  --callout-question: 157, 142, 216;
+  --callout-warning: 223, 177, 104;
+  --callout-error: 221, 144, 137;
+  --callout-fail: 221, 144, 137;
+  --callout-bug: 221, 144, 137;
+  --callout-example: 157, 142, 216;
+  --callout-quote: 158, 178, 186;
+}
+
+body.theme-dark {
+  --callout-note: 120, 186, 210;
+  --callout-info: 120, 186, 210;
+  --callout-summary: 120, 186, 210;
+  --callout-tip: 111, 194, 164;
+  --callout-success: 111, 194, 164;
+  --callout-todo: 111, 194, 164;
+  --callout-question: 171, 156, 232;
+  --callout-warning: 223, 177, 104;
+  --callout-error: 224, 136, 128;
+  --callout-fail: 224, 136, 128;
+  --callout-bug: 224, 136, 128;
+  --callout-example: 171, 156, 232;
+  --callout-quote: 138, 163, 172;
+}
+
+/* Typora 의 IMPORTANT 는 보라색이라 따로 지정 */
+.callout[data-callout="important"] {
+  --callout-color: 157, 142, 216;
+}
+
+body.theme-dark .callout[data-callout="important"] {
+  --callout-color: 171, 156, 232;
+}
+
+/* ==========================================================================
+   9. 체크박스
+   ========================================================================== */
+
+.markdown-rendered input[type="checkbox"],
+.markdown-source-view.mod-cm6 input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.4em;
+  border: 1.5px solid var(--uranus-400);
+  border-radius: 4px;
+  background-color: var(--background-primary);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 76% 76%;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+  cursor: pointer;
+}
+
+.markdown-rendered input[type="checkbox"]:checked,
+.markdown-source-view.mod-cm6 input[type="checkbox"]:checked {
+  border-color: var(--aqua-600);
+  background-color: var(--aqua-500);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M3.6 8.4l2.9 2.9 5.9-5.9'/%3E%3C/svg%3E");
+}
+
+/* 끝낸 항목은 뒤로 물러난다 */
+.markdown-rendered .task-list-item.is-checked,
+.markdown-source-view.mod-cm6 .task-list-item.is-checked {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--uranus-300);
+  text-decoration-thickness: 1px;
+}
+
+/* ==========================================================================
+   10. 코드
+   ========================================================================== */
+
+/* 인라인 코드 */
+.markdown-rendered code:not(pre code),
+.cm-inline-code {
+  font-family: var(--uranus-font-mono);
+  font-size: 0.9em;
+  word-break: normal;
+  background-color: var(--code-background);
+  color: var(--code-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 0.1em 0.36em;
+}
+
+/* 코드 블록 */
+.markdown-rendered pre,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg {
+  font-family: var(--uranus-font-mono);
+  font-size: 0.88em;
+  line-height: 1.72;
+  word-break: normal;
+  letter-spacing: 0;
+  background-color: var(--uranus-code-block-bg);
+  color: var(--uranus-code-block-text);
+  border: 1px solid var(--uranus-code-block-border);
+  border-radius: 8px;
+}
+
+.markdown-rendered pre {
+  position: relative;
+  margin: 1.4rem 0;
+  padding: 1.75rem 1.15rem 1.05rem;
+}
+
+.markdown-rendered pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* 라이브 프리뷰 코드블록의 위/아래 모서리 */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+  border-radius: 8px 8px 0 0;
+  border-bottom: none;
+  padding-top: 0.6rem;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+  border-radius: 0 0 8px 8px;
+  border-top: none;
+  padding-bottom: 0.6rem;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-bg:not(.HyperMD-codeblock-begin):not(.HyperMD-codeblock-end) {
+  border-radius: 0;
+  border-top: none;
+  border-bottom: none;
+}
+
+/* 코드블록 오른쪽 위 언어 이름 (읽기 모드)
+   CSS 로는 class 에서 "language-" 접두어를 떼어낼 수 없어 자주 쓰는 것만 나열 */
+.markdown-rendered pre[class*="language-"]::before {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.9rem;
+  font-family: var(--uranus-font-ui);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: lowercase;
+  color: var(--text-faint);
+  pointer-events: none;
+  user-select: none;
+}
+
+.markdown-rendered pre.language-javascript::before { content: "javascript"; }
+.markdown-rendered pre.language-js::before        { content: "js"; }
+.markdown-rendered pre.language-typescript::before { content: "typescript"; }
+.markdown-rendered pre.language-ts::before        { content: "ts"; }
+.markdown-rendered pre.language-python::before    { content: "python"; }
+.markdown-rendered pre.language-py::before        { content: "py"; }
+.markdown-rendered pre.language-bash::before      { content: "bash"; }
+.markdown-rendered pre.language-sh::before        { content: "sh"; }
+.markdown-rendered pre.language-shell::before     { content: "shell"; }
+.markdown-rendered pre.language-json::before      { content: "json"; }
+.markdown-rendered pre.language-yaml::before      { content: "yaml"; }
+.markdown-rendered pre.language-css::before       { content: "css"; }
+.markdown-rendered pre.language-html::before      { content: "html"; }
+.markdown-rendered pre.language-java::before      { content: "java"; }
+.markdown-rendered pre.language-c::before         { content: "c"; }
+.markdown-rendered pre.language-cpp::before       { content: "c++"; }
+.markdown-rendered pre.language-rust::before      { content: "rust"; }
+.markdown-rendered pre.language-go::before        { content: "go"; }
+.markdown-rendered pre.language-sql::before       { content: "sql"; }
+.markdown-rendered pre.language-markdown::before  { content: "markdown"; }
+.markdown-rendered pre.language-dataview::before  { content: "dataview"; }
+.markdown-rendered pre.language-chart::before     { content: "chart"; }
+
+/* ---- 문법 하이라이트: 읽기 모드(Prism) ---- */
+.markdown-rendered .token.comment,
+.markdown-rendered .token.prolog,
+.markdown-rendered .token.doctype,
+.markdown-rendered .token.cdata {
+  color: var(--uranus-cm-comment);
+  font-style: italic;
+}
+
+.markdown-rendered .token.keyword,
+.markdown-rendered .token.atrule,
+.markdown-rendered .token.important {
+  color: var(--uranus-cm-keyword);
+}
+
+.markdown-rendered .token.function,
+.markdown-rendered .token.class-name {
+  color: var(--uranus-cm-def);
+}
+
+.markdown-rendered .token.string,
+.markdown-rendered .token.char,
+.markdown-rendered .token.regex {
+  color: var(--uranus-cm-string);
+}
+
+.markdown-rendered .token.number,
+.markdown-rendered .token.boolean {
+  color: var(--uranus-cm-number);
+}
+
+.markdown-rendered .token.builtin,
+.markdown-rendered .token.constant {
+  color: var(--uranus-cm-builtin);
+}
+
+.markdown-rendered .token.tag,
+.markdown-rendered .token.attr-name,
+.markdown-rendered .token.property,
+.markdown-rendered .token.selector {
+  color: var(--uranus-cm-tag);
+}
+
+.markdown-rendered .token.operator,
+.markdown-rendered .token.punctuation,
+.markdown-rendered .token.variable {
+  color: var(--uranus-cm-operator);
+}
+
+/* ---- 문법 하이라이트: 라이브 프리뷰(CodeMirror) ---- */
+.markdown-source-view.mod-cm6 .cm-comment,
+.cm-s-obsidian .cm-comment {
+  color: var(--uranus-cm-comment) !important;
+  font-style: italic;
+}
+
+.markdown-source-view.mod-cm6 .cm-keyword,
+.markdown-source-view.mod-cm6 .cm-atom,
+.cm-s-obsidian .cm-keyword,
+.cm-s-obsidian .cm-atom {
+  color: var(--uranus-cm-keyword) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-def,
+.markdown-source-view.mod-cm6 .cm-type,
+.cm-s-obsidian .cm-def,
+.cm-s-obsidian .cm-type {
+  color: var(--uranus-cm-def) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-string,
+.markdown-source-view.mod-cm6 .cm-string-2,
+.cm-s-obsidian .cm-string,
+.cm-s-obsidian .cm-string-2 {
+  color: var(--uranus-cm-string) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-number,
+.cm-s-obsidian .cm-number {
+  color: var(--uranus-cm-number) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-builtin,
+.markdown-source-view.mod-cm6 .cm-qualifier,
+.cm-s-obsidian .cm-builtin,
+.cm-s-obsidian .cm-qualifier {
+  color: var(--uranus-cm-builtin) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-tag,
+.markdown-source-view.mod-cm6 .cm-attribute,
+.markdown-source-view.mod-cm6 .cm-property,
+.markdown-source-view.mod-cm6 .cm-meta,
+.cm-s-obsidian .cm-tag,
+.cm-s-obsidian .cm-attribute,
+.cm-s-obsidian .cm-property,
+.cm-s-obsidian .cm-meta {
+  color: var(--uranus-cm-tag) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-operator,
+.markdown-source-view.mod-cm6 .cm-variable,
+.markdown-source-view.mod-cm6 .cm-bracket,
+.cm-s-obsidian .cm-operator,
+.cm-s-obsidian .cm-variable,
+.cm-s-obsidian .cm-bracket {
+  color: var(--uranus-cm-operator) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-error,
+.cm-s-obsidian .cm-error {
+  color: var(--uranus-cm-error) !important;
+}
+
+/* ==========================================================================
+   11. 표
+   ========================================================================== */
+
+.markdown-rendered table {
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  width: 100%;
+  font-size: 0.94em;
+  line-height: 1.7;
+}
+
+.markdown-rendered thead {
+  background-color: var(--table-header-background);
+}
+
+.markdown-rendered th {
+  font-weight: 700;
+  color: var(--h2-color);
+  text-align: left;
+  letter-spacing: 0.02em;
+}
+
+.markdown-rendered th,
+.markdown-rendered td {
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--background-modifier-border);
+  word-break: keep-all;
+  vertical-align: top;
+}
+
+.markdown-rendered thead th {
+  border-bottom: 2px solid var(--uranus-300);
+}
+
+.markdown-rendered tbody tr:nth-child(even) {
+  background-color: var(--table-row-alt-background);
+}
+
+.markdown-rendered tbody tr:hover {
+  background-color: var(--table-row-background-hover);
+}
+
+/* ==========================================================================
+   12. 이미지·각주
+   ========================================================================== */
+
+.markdown-rendered img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.markdown-rendered .footnotes {
+  font-size: 0.92em;
+  color: var(--text-muted);
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 1rem;
+}
+
+.markdown-rendered sup.footnote-ref a {
+  background-color: var(--uranus-100);
+  color: var(--uranus-700);
+  border-radius: 4px;
+  border-bottom: none;
+  padding: 0 0.25em;
+}
+
+body.theme-dark .markdown-rendered sup.footnote-ref a {
+  background-color: rgba(78, 156, 185, 0.18);
+  color: var(--uranus-200);
+}
+
+/* ==========================================================================
+   13. 앱 UI — 사이드바·탭
+   ========================================================================== */
+
+.workspace-tab-header.is-active {
+  color: var(--text-accent);
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+
+.nav-file-title.is-active,
+.tree-item-self.is-active {
+  background-color: var(--background-modifier-active-hover);
+  color: var(--text-accent);
+}
+
+.workspace-leaf-content[data-type="graph"] {
+  background-color: var(--background-primary);
+}
+
+/* 사이드바가 본문과 같은 색이 아니므로 경계선을 준다 */
+.workspace-split.mod-left-split,
+.workspace-split.mod-right-split {
+  border-color: var(--background-modifier-border);
+}
