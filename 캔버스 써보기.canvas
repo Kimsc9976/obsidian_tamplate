@@ -1,0 +1,9 @@
+{
+	"nodes":[
+		{"id":"e7acec0996f7c9c6","x":-125,"y":-240,"width":250,"height":60,"type":"text","text":"뭘까요"},
+		{"id":"d988821e83c92479","x":-250,"y":-80,"width":250,"height":60,"type":"text","text":""}
+	],
+	"edges":[
+		{"id":"edc059938d49100f","fromNode":"e7acec0996f7c9c6","fromSide":"bottom","toNode":"d988821e83c92479","toSide":"top"}
+	]
+}
