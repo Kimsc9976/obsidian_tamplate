@@ -396,8 +396,13 @@ body.theme-dark .cm-hashtag {
    ========================================================================== */
 
 .markdown-rendered blockquote {
-  margin: 1.5rem 0;
-  padding: 0.15rem 1.35rem;
+  /* 왼쪽으로 살짝 들여써서 세로선이 본문 가장자리에 붙지 않게 한다 */
+  margin: 1.5rem 0 1.5rem 0.4rem;
+  padding: 0.15rem 1.6rem;
+  /* Obsidian 기본값이 논리 속성(padding-inline-*)이라 단축 속성만으로는
+     덮이지 않는 경우가 있어 따로 한 번 더 지정한다 */
+  padding-inline-start: 1.6rem;
+  padding-inline-end: 1.6rem;
   border: 0 solid transparent;
   border-left-width: 3px;
   /* 위에서 아래로 청록 → 초록: 세로로 보이는 고리 */
@@ -422,15 +427,17 @@ body.theme-dark .cm-hashtag {
 }
 
 .markdown-rendered blockquote blockquote {
-  margin: 0.9rem 0;
+  margin: 0.9rem 0 0.9rem 0.4rem;
   background-color: transparent;
 }
 
-/* 라이브 프리뷰는 줄마다 별개 요소라 그라데이션 대신 단색 */
+/* 라이브 프리뷰는 줄마다 별개 요소라 그라데이션 대신 단색.
+   cm-line 에 margin 을 주면 줄 배경이 끊겨 보이므로 padding 으로만 띄운다. */
 .markdown-source-view.mod-cm6 .HyperMD-quote {
   background-color: var(--uranus-quote-bg);
   border-left: 3px solid var(--uranus-400);
-  padding-left: 1.35rem !important;
+  padding-left: 1.6rem !important;
+  padding-inline-start: 1.6rem !important;
   color: var(--uranus-quote-text);
 }
 
@@ -440,10 +447,14 @@ body.theme-dark .cm-hashtag {
 
 .markdown-rendered .callout,
 .markdown-source-view.mod-cm6 .callout {
-  --callout-padding: 0.15rem 1.35rem;
+  --callout-padding: 0.15rem 1.6rem;
   --callout-radius: 0 6px 6px 0;
   --callout-blend-mode: normal;
-  margin: 1.5rem 0;
+  /* 인용문과 같은 만큼 들여쓴다 */
+  margin: 1.5rem 0 1.5rem 0.4rem;
+  padding: 0.15rem 1.6rem;
+  padding-inline-start: 1.6rem;
+  padding-inline-end: 1.6rem;
   border: 0 solid transparent;
   border-left: 3px solid rgb(var(--callout-color));
   border-radius: 0 6px 6px 0;
