@@ -262,15 +262,19 @@ body {
   );
 }
 
-/* h3 앞의 작은 점 */
+/* h3 앞의 작은 점.
+   position: absolute 로 띄우면 기준 박스가 앞 요소(제목 뒤 / 표 뒤)에 따라
+   달라져서 점 위치가 제목마다 어긋난다. 글자 흐름 안에 두면 항상 첫 줄에 붙는다.
+   왼쪽 음수 여백으로 여백 바깥에 걸치게 해서 글자 시작 위치는 그대로 둔다. */
 .markdown-rendered h3::before,
 .markdown-source-view.mod-cm6 .HyperMD-header-3::before {
   content: "";
-  position: absolute;
-  left: -0.72rem;
-  top: 0.62em;
+  display: inline-block;
   width: 4px;
   height: 4px;
+  margin-left: -0.72rem;
+  margin-right: 0.5rem;
+  vertical-align: 0.3em;
   border-radius: 50%;
   background-color: var(--aqua-400);
 }
